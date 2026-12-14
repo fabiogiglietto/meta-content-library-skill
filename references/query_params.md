@@ -32,7 +32,7 @@
 | `is_branded_content` | boolean | Include or exclude branded-content posts |
 | `link` | string | Filter on a URL in the post. **Do NOT pair with `q`** — see § The `link` parameter below |
 | `surface_types` | list | `page`, `profile`, `group`, `event` |
-| `surface_countries` | list | ISO 3166-1 alpha-2, uppercase |
+| `surface_countries` | list | ISO 3166-1 alpha-2, uppercase. Matches the country location in the Page's **transparency section** — Meta's predicted country of the people who manage it, possibly several — not the audience's country or the posts' language **[documented 2026-12-14]** |
 | `views_bucket_start` / `views_bucket_end` | integer | View-count bounds |
 | `post_ids` | list | Specific posts, max 250 |
 | `fields` | list | Field selection |

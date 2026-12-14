@@ -4,6 +4,32 @@ All notable changes to the `mcl-api` skill (named `mcl-api-r` through v1.19.0). 
 the version history — `SKILL.md` and `README.md` link here rather than
 maintaining their own copies.
 
+## v2.5.2 (2026-12-14) — Meta moved its docs; Pages gain transparency fields
+
+From a review of a comparison-group sampling plan (`mcl-political-reach-study`),
+reading Meta's documentation in a browser on 2026-12-14. **Read, not
+observed**: no live API response behind any item, so every new fact is stamped
+`[documented 2026-12-14]`.
+
+- **Addition — the docs moved** (SKILL.md § "Staying Current", baseline).
+  `…/docs/content-library-and-api/…` and `…/docs/researcher-platform/…` answer
+  301 to `…/documentation/meta-content-library/…` and
+  `…/documentation/secure-research-environment/…`, and the new pages render
+  client-side. `check_meta_docs.py --check` now exits 2 on both sources ("only 0
+  dated entries found"); it fails loudly, so no drift was missed silently. URLs
+  updated in the script and in `references/staying_current.md`; making the
+  script render JavaScript is left as a TODO in the script. Baseline: Content
+  Library tree newest entry 2026-11-09 (v5.0 deprecated, already covered); the
+  SRE tree was not re-read.
+- **Addition and correction — Pages fields** (`references/field_reference.md`
+  § "Facebook Pages"). The data dictionary lists `page_transparency.*`,
+  including `has_run_political_ads`, and `location.*`. The table said
+  `location.*` was not in the dictionary; it was true on 2026-08-25 and is no
+  longer. The dictionary won.
+- **Addition — what `surface_countries` filters on**
+  (`references/query_params.md` § "Post Filters (Facebook Posts)"). The Page's transparency-section
+  country: Meta's predicted country of its managers, possibly several.
+
 ## v2.5.1 (2026-10-31) — the Content Library UI has a 1,000-per-week multimedia budget
 
 From a teaching-corpus run (Instagram, UI CSV of 3,992 posts with multimedia,

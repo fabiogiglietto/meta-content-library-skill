@@ -41,7 +41,10 @@ SOURCES = [
     {
         "key": "content-library",
         "label": "Content Library and API",
-        "url": "https://developers.facebook.com/docs/content-library-and-api/changelog",
+        "url": "https://developers.facebook.com/documentation/meta-content-library/changelog",
+        # Old /docs/content-library-and-api/ URL answers 301 here (2026-12-14). The
+        # page now renders client-side: a plain urllib fetch sees 0 <h2> entries.
+        # TODO: fetch through a JavaScript-rendering browser.
         # 19 entry headings observed 2026-10-21.
         "min_entries": 10,
         "owner": (
@@ -52,7 +55,9 @@ SOURCES = [
     {
         "key": "researcher-platform",
         "label": "Secure Research Environment / Researcher Platform",
-        "url": "https://developers.facebook.com/docs/researcher-platform/changelog",
+        "url": "https://developers.facebook.com/documentation/secure-research-environment/changelog",
+        # Old /docs/researcher-platform/ URL answers 301 here (2026-12-14); same
+        # client-side rendering problem as above.
         # 5 entry headings observed 2026-10-21, newest 2026-10-12. The floor is
         # 4 rather than half: with so few entries a half-parse would still clear
         # a proportional threshold, and changelog entries do not normally vanish.
