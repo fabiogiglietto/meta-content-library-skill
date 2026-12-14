@@ -181,6 +181,18 @@ A batched lookup that omits `limit` silently gets back only the first 10 of each
 name is `surface_countries`. `website` is a further filter on both of those two
 endpoints, matching the URL in the About section.
 
+**None of these filters is a search on its own [verified 2026-12-14].**
+`facebook/posts/preview` with only `surface_types`, `surface_countries`, `lang`,
+`since`/`until` and `sort` fails with 3790086, *"Input at least one parameter
+[q, link, post_ids, surface_ids]"*; adding `q` makes the same call return rows.
+`facebook/pages/preview` with only `categories` and `admin_countries` fails the
+same way, naming *[q, page_ids]*. A "top posts in country X" or "all Pages in
+category Y" frame therefore needs a `q`, and inherits its keyword matching.
+
+**`categories` takes the label exactly as `page_categories` returns it
+[verified 2026-12-14].** With `q`, the display label returned rows; its
+`UPPER_SNAKE` form failed with 3790009, *"Unsupported filtering option"*.
+
 ### The Five Spellings of "verified"
 
 Same concept, a different parameter name on every surface. Getting it wrong

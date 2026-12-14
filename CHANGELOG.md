@@ -30,6 +30,20 @@ observed**: no live API response behind any item, so every new fact is stamped
   (`references/query_params.md` § "Post Filters (Facebook Posts)"). The Page's transparency-section
   country: Meta's predicted country of its managers, possibly several.
 
+**Then observed**, the same day, in the SRE (R, v6.0, previews and one estimate,
+no jobs; 0 rows of budget charged across 14 calls):
+
+- **Addition — filters are not a search** (`query_params.md`, `common_errors.md`).
+  `facebook/posts/preview` with only country/type/lang/date filters → 3790086
+  naming `[q, link, post_ids, surface_ids]`; `facebook/pages/preview` with only
+  `categories`/`admin_countries` → 3790086 naming `[q, page_ids]`. Meta's guide
+  lists `q` as optional, which is true only when one of the others is present.
+- **Addition — `categories` value format.** The display label works;
+  `UPPER_SNAKE` → 3790009 "Unsupported filtering option".
+- **Promotion** — `page_transparency.has_run_political_ads` is served and parses
+  as logical; `page_categories` arrives as a list of plain strings. Both
+  `[verified 2026-12-14]`.
+
 ## v2.5.1 (2026-10-31) — the Content Library UI has a 1,000-per-week multimedia budget
 
 From a teaching-corpus run (Instagram, UI CSV of 3,992 posts with multimedia,
