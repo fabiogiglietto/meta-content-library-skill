@@ -31,7 +31,7 @@ observed**: no live API response behind any item, so every new fact is stamped
   country: Meta's predicted country of its managers, possibly several.
 
 **Then observed**, the same day, in the SRE (R, v6.0, previews and one estimate,
-no jobs; 0 rows of budget charged across 14 calls):
+no jobs; `budgets` `total_usage` did not move across the run):
 
 - **Addition — filters are not a search** (`query_params.md`, `common_errors.md`).
   `facebook/posts/preview` with only country/type/lang/date filters → 3790086
