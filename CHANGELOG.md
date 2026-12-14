@@ -40,6 +40,9 @@ no jobs; `budgets` `total_usage` did not move across the run):
   lists `q` as optional, which is true only when one of the others is present.
 - **Addition — `categories` value format.** The display label works;
   `UPPER_SNAKE` → 3790009 "Unsupported filtering option".
+- **Addition — no keyword-free route through the UI** (SKILL.md § "API Search
+  IDs"). The UI also refuses a posts search without a keyword, so an API search
+  ID cannot carry a filters-only search to the API.
 - **Promotion** — `page_transparency.has_run_political_ads` is served and parses
   as logical; `page_categories` arrives as a list of plain strings. Both
   `[verified 2026-12-14]`.

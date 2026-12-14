@@ -502,6 +502,12 @@ search over your own date window.
 
 Two things to know before relying on it:
 
+- **It cannot lift the API's search requirement.** The UI too refuses a
+  Facebook posts search with no keyword (filters only: country, Pages, one day)
+  **[verified 2026-12-14, by the researcher]**, so there is no keyword-free
+  alias to hand to the API. See `references/query_params.md` § "Post Filters
+  (Facebook Posts)" for the API side.
+
 - **Available for Facebook and Instagram post searches**, and shareable only with
   users who have **the same account type** as you.
 - **A UI search that returns more than 100,000 results will fail as an async
