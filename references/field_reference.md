@@ -253,10 +253,19 @@ the About section respectively — not synonyms.
 | `page_categories` | list | Up to **three** categories, chosen by the Page manager |
 | `follower_count` | integer | Number of followers |
 | `creation_date` | date | When the Page was created |
+| `page_transparency.has_run_political_ads` | boolean | Whether the Page has run political ads (Meta's definition: see the dictionary) **[documented 2026-12-14]** |
 
-`like_count`, `location.city` and `location.country` appeared in earlier versions
-of this table and are **not** in Meta's Page dictionary. They may still be served
-— read `client$openapi_spec()` rather than assuming either way.
+**[documented 2026-12-14]** Meta's Page dictionary now lists a
+**`page_transparency`** object (`has_run_political_ads` above among its
+subfields) and **`location.*`** subfields. `location` was absent from the
+dictionary on 2026-08-25, which is why earlier text here said it was not
+served; that is no longer what the dictionary says. Neither has been confirmed
+against a live response: read `client$openapi_spec()` or request the field in a
+free preview and check it came back. `like_count` was not re-checked.
+
+`has_run_political_ads` is the cheapest screen there is for keeping political
+Pages out of a sample meant to be non-political: a field on the lookup you are
+already making.
 
 ## Facebook Groups
 

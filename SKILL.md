@@ -1,13 +1,13 @@
 ---
 name: mcl-api
 description: "Meta Content Library (MCL) API v6.0 from R or Python. Use when querying Facebook, Instagram or WhatsApp content in Meta's SRE or the SOMAR VDE — async jobs, producer lists, SNAPSHOT mode, MCL IDs, quotas, error subcodes — whether the code is R via reticulate (the verified layer) or Python with the metacontentlibraryapi client and pandas (documented, not yet field-tested). Defaults to R when the language is not stated."
-version: 2.5.1
-updated: 2026-10-31
+version: 2.5.2
+updated: 2026-12-14
 ---
 
 # Meta Content Library API v6.0 — R and Python
 
-> **Skill Version:** 2.5.1 | **Updated:** 2026-10-31 | [Changelog](CHANGELOG.md)
+> **Skill Version:** 2.5.2 | **Updated:** 2026-12-14 | [Changelog](CHANGELOG.md)
 
 > Independent project, not affiliated with or endorsed by Meta Platforms, Inc. "Meta", "Meta Content Library", "Facebook", "Instagram" and "WhatsApp"
 > are trademarks of Meta Platforms, Inc., used only to identify the API this skill documents.
@@ -608,13 +608,23 @@ Call it once per run, on the first successful response, beside the positive cont
 
 ### Baseline — what the last check found
 
-> **Documentation checked: 2026-10-21.** Two changelogs are watched, and at that
-> date the newest **reconciled** entry on each was:
+> **Documentation checked: 2026-12-14** (the Content Library tree, read in a
+> browser). Two changelogs are watched:
 >
 > | Tree | Newest reconciled entry |
 > |---|---|
-> | [Content Library and API](https://developers.facebook.com/docs/content-library-and-api/changelog) | **2026-10-12** — new multimedia ML models in the SRE, which this skill covers. The entry before it, **2026-10-09** (v5.0 deprecated on 2026-11-09), is covered in [Citing the Data](#citing-the-data) |
-> | [Secure Research Environment](https://developers.facebook.com/docs/researcher-platform/changelog) | **2026-10-12** — the same release, announced on this tree too |
+> | [Content Library and API](https://developers.facebook.com/documentation/meta-content-library/changelog) | **2026-11-09** — v5.0 deprecated, covered in [Citing the Data](#citing-the-data). Before it, **2026-10-12** (new multimedia ML models in the SRE) |
+> | [Secure Research Environment](https://developers.facebook.com/documentation/secure-research-environment/changelog) | **2026-10-12** as of the 2026-10-21 check; **not re-read on 2026-12-14** |
+>
+> **Meta moved its developer docs** (observed 2026-12-14): every
+> `developers.facebook.com/docs/content-library-and-api/…` and
+> `…/docs/researcher-platform/…` URL answers 301 to
+> `developers.facebook.com/documentation/meta-content-library/…` and
+> `…/documentation/secure-research-environment/…`. The new pages render
+> client-side, so a plain HTTP fetch sees no content and
+> `check_meta_docs.py --check` exits 2 ("0 dated entries found"). Read them in a
+> browser until the script renders JavaScript. Paths in the owner map below are
+> relative to the old tree; the page names are unchanged.
 >
 > Everything below v6.0 in Meta's version list was already reconciled as of
 > 2026-08-25.

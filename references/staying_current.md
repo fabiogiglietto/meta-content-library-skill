@@ -13,8 +13,8 @@ repository automates the check.
 
 | Page | Covers |
 |---|---|
-| <https://developers.facebook.com/docs/content-library-and-api/changelog> | the API — endpoints, fields, parameters, caps |
-| <https://developers.facebook.com/docs/researcher-platform/changelog> | the environment — access, portals, storage, export |
+| <https://developers.facebook.com/documentation/meta-content-library/changelog> | the API — endpoints, fields, parameters, caps |
+| <https://developers.facebook.com/documentation/secure-research-environment/changelog> | the environment — access, portals, storage, export |
 
 Compare each one's topmost **dated** entry against the baseline in `SKILL.md`.
 The second page is quiet — it had five entries in twenty months — but the
