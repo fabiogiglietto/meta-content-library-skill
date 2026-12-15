@@ -772,6 +772,52 @@ It also does not apply here: *"Uploading to an S3 bucket is supported for the Ad
 Targeting dataset and the URL Shares dataset. It is not supported for Meta
 Content Library."*
 
+### The shared folder `~/shared` — [observed 2026-12-15, one account]
+
+Meta documents one way for collaborators to share: **Share notebooks**
+([features/share-notebooks](https://developers.facebook.com/documentation/secure-research-environment/features/share-notebooks)),
+which copies a notebook through a *global share bucket* in S3 with the R package
+`fbrir` (`S3Facade$new()`, `PromptUserUploadAgreement()`,
+`PutFileInGlobalShareBucket()`, `ListGlobalShareBucket()`,
+`SaveGlobalShareObject()`). It is "not available in all environments" and R only.
+
+Some environments instead mount a **team volume at `/home/jovyan/shared`**, which
+Meta's public pages do not describe. What one account showed:
+
+| | Observed |
+|---|---|
+| Storage | AWS FSx, mounted over **NFS 4.1**, separate from the 32 GB home disk (`/dev/nvme1n1`, ext4) |
+| Size | **5.0 GB**, 88% used: far smaller than home. `df -h ~/shared` before writing anything large |
+| Identity | every session runs as `jovyan` (uid 1000, gid 100 `users`); mode bits therefore do not separate collaborators, but make new team files `0777` anyway, since this was seen from one account only |
+| Monthly wipe | files dated **2025-12-26** were still present on 2026-12-15, so the wipe had not touched it on this account (possibly the EU systemic-risk exemption: see § "The monthly wipe") |
+| Neighbour | `/home/jovyan/migration`, a read-only FSx volume |
+
+Use it for what collaborators must open (audit samples, tools, finished datasets),
+and keep bulky intermediates such as raw job files on the home disk.
+
+### Interactive HTML runs only as notebook output — [verified 2026-12-15]
+
+The secure browser cannot load Jupyter's **`/files/` route**: opening
+`…/user/<id>/files/<path>.html` in a tab times out ("This site can't be
+reached"), and JupyterLab's **HTML viewer** shows a broken frame even after
+*Trust HTML*, because it loads the file the same way. So an `.html` file in the
+SRE cannot be opened at all.
+
+**HTML displayed as a cell's output does run**, inside the JupyterLab page itself
+(`IRdisplay::display_html()` in R, `IPython.display.HTML` in Python). From there
+a script can:
+
+- use `localStorage`;
+- read the base URL from `#jupyter-config-data` and the `_xsrf` cookie;
+- **write a file with the contents API**: `PUT {baseUrl}api/contents/<path>` with
+  header `X-XSRFToken` and body `{"type":"file","format":"text","content":…}`
+  returned **201**. A `GET` of a directory listing returned **403**, so embed
+  any data the page needs when the cell renders instead of fetching it.
+
+That is enough for a self-saving tool, such as a coding interface that writes
+each decision to a CSV next to the data. Stop `keydown` events from bubbling out
+of such a widget, or JupyterLab's command-mode shortcuts act on the notebook.
+
 ## Retrieve Completed Job Data
 
 A job id (a date-slug such as `2025-11-30-xxx-xxx`) is enough to come back to a
