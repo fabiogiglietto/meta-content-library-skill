@@ -4,6 +4,33 @@ All notable changes to the `mcl-api` skill (named `mcl-api-r` through v1.19.0). 
 the version history — `SKILL.md` and `README.md` link here rather than
 maintaining their own copies.
 
+## v2.6.0 (2026-12-28) — notebook import, and the new export route
+
+From one import of a 13-cell code-only notebook on 2026-12-28, observed from
+request to execution, and from a documentation check on the same day.
+
+- **Addition — notebook import** (`references/utilities.md` § "Getting Code In"):
+  where the request starts, how long it took, where the file lands, and what
+  Meta rewrites in it. **Observed, not read:** cell source came through
+  byte-identical (nine SHA-256 matches); ids are added to the folder and file
+  names; markdown cells gain fields that make the notebook formally invalid,
+  though it still runs. The tile is labelled *Open SRE workspace*, not *Open
+  portal* as documented.
+- **Addition** (`languages/python/utilities.md` § "Carrying script files in a
+  notebook"): imports accept `.ipynb` only, so `.R` and `.py` files travel as
+  cells with a checksum.
+- **Correction — notebook export** (`references/utilities.md` § "Notebook export
+  strips your outputs"): the right-click and email route is now documented for
+  URL Shares and Ad Targeting only. The Content Library route goes through the
+  SRE workspace and Research Tools Manager. **Documented, not tested.**
+- **Docs check 2026-12-28** (closes #53): Content Library newest entry
+  2026-12-21, Secure Research Environment newest entry 2026-12-01. New portals
+  and the CPU server type recorded; v5.0 is now past its deprecation date.
+- **Fix** (`.github/scripts/check_meta_docs.py`): run from outside an
+  English-speaking country, the check got a translated page, and Meta has since
+  moved the headings from `<h2>` tags into embedded JSON. Either way it found no
+  dates. It now asks for `locale=en_US` and reads both formats.
+
 ## v2.5.1 (2026-10-31) — the Content Library UI has a 1,000-per-week multimedia budget
 
 From a teaching-corpus run (Instagram, UI CSV of 3,992 posts with multimedia,

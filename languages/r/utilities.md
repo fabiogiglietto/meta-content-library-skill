@@ -341,3 +341,10 @@ Facts: `references/utilities.md` § "⚠ `Conda$new()$Install()` reports "Failed
 p <- "/home/jovyan/.fort/user_packages/conda/bin/tesseract"
 file.exists(p); system2(p, "--version")
 ```
+
+## Carrying script files in a notebook — [Python only]
+
+No R version: the notebook uses an IPython cell magic, so it runs on the
+**Python 3** kernel, but it carries `.R` files as well as `.py` files. See
+`languages/python/utilities.md` § "Carrying script files in a notebook". Once
+written, `source("scripts/<file>.R")` works from the R kernel.
