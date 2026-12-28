@@ -3,7 +3,7 @@
   "checked": "2026-12-28",
   "sources": {
     "content-library": {
-      "source": "https://developers.facebook.com/docs/content-library-and-api/changelog",
+      "source": "https://developers.facebook.com/documentation/meta-content-library/changelog",
       "label": "Content Library and API",
       "checked": "2026-12-28",
       "newest_entry": "2026-12-21",
@@ -31,7 +31,7 @@
       ]
     },
     "researcher-platform": {
-      "source": "https://developers.facebook.com/docs/researcher-platform/changelog",
+      "source": "https://developers.facebook.com/documentation/secure-research-environment/changelog",
       "label": "Secure Research Environment / Researcher Platform",
       "checked": "2026-12-28",
       "newest_entry": "2026-12-01",

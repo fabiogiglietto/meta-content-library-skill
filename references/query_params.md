@@ -32,7 +32,7 @@
 | `is_branded_content` | boolean | Include or exclude branded-content posts |
 | `link` | string | Filter on a URL in the post. **Do NOT pair with `q`** — see § The `link` parameter below |
 | `surface_types` | list | `page`, `profile`, `group`, `event` |
-| `surface_countries` | list | ISO 3166-1 alpha-2, uppercase |
+| `surface_countries` | list | ISO 3166-1 alpha-2, uppercase. Matches the country location in the Page's **transparency section** — Meta's predicted country of the people who manage it, possibly several — not the audience's country or the posts' language **[documented 2026-12-14]** |
 | `views_bucket_start` / `views_bucket_end` | integer | View-count bounds |
 | `post_ids` | list | Specific posts, max 250 |
 | `fields` | list | Field selection |
@@ -180,6 +180,18 @@ A batched lookup that omits `limit` silently gets back only the first 10 of each
 (it filters on the admin's country); it is only on `facebook/posts` that the
 name is `surface_countries`. `website` is a further filter on both of those two
 endpoints, matching the URL in the About section.
+
+**None of these filters is a search on its own [verified 2026-12-14].**
+`facebook/posts/preview` with only `surface_types`, `surface_countries`, `lang`,
+`since`/`until` and `sort` fails with 3790086, *"Input at least one parameter
+[q, link, post_ids, surface_ids]"*; adding `q` makes the same call return rows.
+`facebook/pages/preview` with only `categories` and `admin_countries` fails the
+same way, naming *[q, page_ids]*. A "top posts in country X" or "all Pages in
+category Y" frame therefore needs a `q`, and inherits its keyword matching.
+
+**`categories` takes the label exactly as `page_categories` returns it
+[verified 2026-12-14].** With `q`, the display label returned rows; its
+`UPPER_SNAKE` form failed with 3790009, *"Unsupported filtering option"*.
 
 ### The Five Spellings of "verified"
 

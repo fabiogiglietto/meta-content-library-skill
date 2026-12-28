@@ -1,13 +1,13 @@
 ---
 name: mcl-api
 description: "Meta Content Library (MCL) API v6.0 from R or Python. Use when querying Facebook, Instagram or WhatsApp content in Meta's SRE or the SOMAR VDE — async jobs, producer lists, SNAPSHOT mode, MCL IDs, quotas, error subcodes — whether the code is R via reticulate (the verified layer) or Python with the metacontentlibraryapi client and pandas (documented, not yet field-tested). Defaults to R when the language is not stated."
-version: 2.6.0
+version: 2.6.1
 updated: 2026-12-28
 ---
 
 # Meta Content Library API v6.0 — R and Python
 
-> **Skill Version:** 2.6.0 | **Updated:** 2026-12-28 | [Changelog](CHANGELOG.md)
+> **Skill Version:** 2.6.1 | **Updated:** 2026-12-28 | [Changelog](CHANGELOG.md)
 
 > Independent project, not affiliated with or endorsed by Meta Platforms, Inc. "Meta", "Meta Content Library", "Facebook", "Instagram" and "WhatsApp"
 > are trademarks of Meta Platforms, Inc., used only to identify the API this skill documents.
@@ -506,6 +506,12 @@ search over your own date window.
 
 Two things to know before relying on it:
 
+- **It cannot lift the API's search requirement.** The UI too refuses a
+  Facebook posts search with no keyword (filters only: country, Pages, one day)
+  **[verified 2026-12-14, by the researcher]**, so there is no keyword-free
+  alias to hand to the API. See `references/query_params.md` § "Post Filters
+  (Facebook Posts)" for the API side.
+
 - **Available for Facebook and Instagram post searches**, and shareable only with
   users who have **the same account type** as you.
 - **A UI search that returns more than 100,000 results will fail as an async
@@ -619,6 +625,13 @@ Call it once per run, on the first successful response, beside the positive cont
 > |---|---|
 > | [Content Library and API](https://developers.facebook.com/documentation/meta-content-library/changelog) | **2026-12-21** — notebook import and export (`references/utilities.md` § "Getting Code In"), and autocomplete for API requests in JupyterLab, not tried here. The entry before it, **2026-11-09** (v5.0 deprecated), is covered in [Citing the Data](#citing-the-data) |
 > | [Secure Research Environment](https://developers.facebook.com/documentation/secure-research-environment/changelog) | **2026-12-01** — portals in Singapore and Northern Virginia (§ "Environment"), and CPU servers on EC2 m6i.4xlarge (`references/utilities.md` § "CPU or GPU Server") |
+>
+> **Meta moved its developer docs** (observed 2026-12-14): `/docs/content-library-and-api/…`
+> and `/docs/researcher-platform/…` answer 301 to `/documentation/meta-content-library/…`
+> and `/documentation/secure-research-environment/…`. A plain HTTP fetch of the new
+> pages holds the text in embedded JSON, not in HTML tags, and in the language of
+> your location unless the URL ends in `?locale=en_US`. Paths in the owner map
+> below are relative to the old tree; the page names are unchanged.
 >
 > Everything below v6.0 in Meta's version list was already reconciled as of
 > 2026-08-25.

@@ -4,6 +4,48 @@ All notable changes to the `mcl-api` skill (named `mcl-api-r` through v1.19.0). 
 the version history — `SKILL.md` and `README.md` link here rather than
 maintaining their own copies.
 
+## v2.6.1 (2026-12-28) — Meta moved its docs; Pages gain transparency fields
+
+Prepared as v2.5.2 on 2026-12-14; renumbered at merge because v2.6.0 shipped first.
+
+From a review of a comparison-group sampling plan (`mcl-political-reach-study`),
+reading Meta's documentation in a browser on 2026-12-14. **Read, not
+observed**: no live API response behind any item, so every new fact is stamped
+`[documented 2026-12-14]`.
+
+- **Addition — the docs moved** (SKILL.md § "Staying Current", baseline).
+  `…/docs/content-library-and-api/…` and `…/docs/researcher-platform/…` answer
+  301 to `…/documentation/meta-content-library/…` and
+  `…/documentation/secure-research-environment/…`, and the new pages render
+  client-side. That broke `check_meta_docs.py --check`; the fix shipped in
+  v2.6.0. Here the script, its baseline and `references/staying_current.md`
+  move to the new URLs.
+- **Addition and correction — Pages fields** (`references/field_reference.md`
+  § "Facebook Pages"). The data dictionary lists `page_transparency.*`,
+  including `has_run_political_ads`, and `location.*`. The table said
+  `location.*` was not in the dictionary; it was true on 2026-08-25 and is no
+  longer. The dictionary won.
+- **Addition — what `surface_countries` filters on**
+  (`references/query_params.md` § "Post Filters (Facebook Posts)"). The Page's transparency-section
+  country: Meta's predicted country of its managers, possibly several.
+
+**Then observed**, the same day, in the SRE (R, v6.0, previews and one estimate,
+no jobs; `budgets` `total_usage` did not move across the run):
+
+- **Addition — filters are not a search** (`query_params.md`, `common_errors.md`).
+  `facebook/posts/preview` with only country/type/lang/date filters → 3790086
+  naming `[q, link, post_ids, surface_ids]`; `facebook/pages/preview` with only
+  `categories`/`admin_countries` → 3790086 naming `[q, page_ids]`. Meta's guide
+  lists `q` as optional, which is true only when one of the others is present.
+- **Addition — `categories` value format.** The display label works;
+  `UPPER_SNAKE` → 3790009 "Unsupported filtering option".
+- **Addition — no keyword-free route through the UI** (SKILL.md § "API Search
+  IDs"). The UI also refuses a posts search without a keyword, so an API search
+  ID cannot carry a filters-only search to the API.
+- **Promotion** — `page_transparency.has_run_political_ads` is served and parses
+  as logical; `page_categories` arrives as a list of plain strings. Both
+  `[verified 2026-12-14]`.
+
 ## v2.6.0 (2026-12-28) — notebook import, and the new export route
 
 From one import of a 13-cell code-only notebook on 2026-12-28, observed from
