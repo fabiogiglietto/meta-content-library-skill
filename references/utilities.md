@@ -631,6 +631,9 @@ section above) is the programmatic check.
 **Observed [verified 2026-10-22]:** one GPU server was an **NVIDIA Tesla T4**
 (16 GB, fp16-capable).
 
+**CPU servers** are Amazon EC2 `m6i.4xlarge` instances since 2026-12-01
+[documented].
+
 **What is not documented**, and is worth knowing before planning a large job:
 the GPU model and specs as a guarantee, any time limit on a GPU session, and
 whether GPU access is uniform across institutions. `docs/ML_MODELS_OPEN_QUESTIONS.md`
@@ -639,6 +642,56 @@ question 12 tracks these.
 When to bother: a GPU is worth the slower launch for **inference over many
 records** — embedding or classifying a full MCL result set. For a handful of
 strings, or for writing and debugging the query itself, CPU starts faster.
+
+## Getting Code In
+
+### Notebook import — [verified 2026-12-28, one import]
+
+Since **2026-12-21** Meta has an official route for bringing code into the SRE:
+import a Jupyter notebook. Source:
+[Notebook import](https://developers.facebook.com/documentation/meta-content-library/import-export/notebook-import).
+Meta describes it as automatic, with no third-party review. Pasting text into a
+notebook remains documented as allowed
+([secure browser page](https://developers.facebook.com/documentation/secure-research-environment/secure-browser)).
+
+**Rules [documented]:** `.ipynb` only; at most 10 notebook files a day; open to
+lead researchers and collaborators; **no data anywhere in the file**, including
+hard-coded data values and data pasted into code or markdown. Breaking this can
+cost the program its access. The request carries an attestation, so **the
+researcher reads and submits it**, never an agent on their behalf.
+
+**The request starts outside the SRE**, which is easy to miss: the SRE side has
+no import button, only *Export notebooks*.
+
+1. In [Research Tools Manager](https://www.facebook.com/research-tools-manager),
+   open the research program. **Imports** and **Exports** are tabs beside
+   **Overview**, under *Your research details*.
+2. **Imports** > **Start new request**: title (60 characters at most), file(s),
+   attestation, submit.
+3. In JupyterLab, open the Launcher tile **Open SRE workspace** (Meta's page
+   calls it *Open portal*), then **Import/Export requests** > **Imports**.
+4. When the status is **Available**, click the title, then **Download all**.
+
+**What one import showed** (126 KB, 13 cells, no outputs):
+
+| | Observed |
+|---|---|
+| Time | ready within about 10 minutes of submission. Meanwhile the SRE says *Submitted* and Research Tools Manager says *Processing*; refresh the list by hand |
+| Before it is ready | the request opens but has **no** *Download all* button |
+| Expiry | "Available until" 30 days after submission |
+| Where it lands | `/home/jovyan/imports/<title slug>_<request id>/<file name>_<file id>.ipynb`. The slug was cut short and both ids are added, so find the file with a wildcard, not a fixed path |
+| Cell source | **unchanged**: nine scripts of 1.7-22 KB matched their SHA-256, non-ASCII characters and `%%` cell magics included |
+| Rewritten | cell ids become `cell-1`, `cell-2`, ...; `language` disappears from the kernelspec |
+| Side effect | markdown cells gain `execution_count` and `outputs`, which the notebook format forbids. `nbconvert` prints *"Notebook JSON is invalid"* and **still runs** it |
+
+Outputs are removed on import, **images included** [documented]: unlike export,
+an import does not keep them. Not tested: outputs, attachments, several files in
+one request, and what a rejected import looks like.
+
+**Only notebooks travel, but scripts can ride inside one**: a cell per `.R` or
+`.py` file, which writes it to disk and checks its checksum.
+
+Code: `languages/python/utilities.md` § "Carrying script files in a notebook" · `languages/r/utilities.md` § "Carrying script files in a notebook"
 
 ## Getting Results Out
 
@@ -749,16 +802,24 @@ summary tables as figures, plot what you would otherwise print, and save charts
 into the notebook rather than to disk. A `ggplot` object displayed in a cell
 survives; the data.frame behind it does not.
 
-Procedure:
+**Procedure for the Content Library, since 2026-12-21 [documented, not yet
+tested]** ([Notebook export](https://developers.facebook.com/documentation/meta-content-library/import-export/notebook-export)):
 
-1. Right-click the notebook name in the JupyterLab left navigation →
-   **Export Notebook**
-2. Check your **email** for a download link and click it
-3. The file appears in your downloads with **`-scrubbed`** appended to its name
+1. In JupyterLab, Launcher > **Open SRE workspace** (*Open portal* on Meta's
+   page) > **Import/Export requests** > **Export notebooks**
+2. Give a title (60 characters at most), choose the `.ipynb` file(s), read and
+   tick the attestation, **Submit**. The researcher does this step
+3. Download from **Research Tools Manager** > the program > **Exports**, within
+   30 days
 
-Two caveats: the number of exports **per time period is limited** (you get an
-error beyond it), and **not every environment offers the feature** — if the menu
-item is absent, export is not available to you.
+At most 10 notebook files a day. The notebook may hold **no data**: not in
+outputs, not hard-coded, not pasted. Outputs are removed automatically, except
+images, so check that every image shows aggregates only.
+
+**The older route** (right-click the notebook > **Export Notebook**, a link by
+email, a file ending in `-scrubbed`) is the one the 2026-08-22 check above used.
+Meta's page for it now says it covers the URL Shares and Ad Targeting datasets
+only. Whether the new route leaves the same `[NOTICE]` lines is **[open]**.
 
 ### The S3 bucket feature is not an exit
 
@@ -771,6 +832,52 @@ laptop.
 It also does not apply here: *"Uploading to an S3 bucket is supported for the Ad
 Targeting dataset and the URL Shares dataset. It is not supported for Meta
 Content Library."*
+
+### The shared folder `~/shared` — [observed 2026-12-15, one account]
+
+Meta documents one way for collaborators to share: **Share notebooks**
+([features/share-notebooks](https://developers.facebook.com/documentation/secure-research-environment/features/share-notebooks)),
+which copies a notebook through a *global share bucket* in S3 with the R package
+`fbrir` (`S3Facade$new()`, `PromptUserUploadAgreement()`,
+`PutFileInGlobalShareBucket()`, `ListGlobalShareBucket()`,
+`SaveGlobalShareObject()`). It is "not available in all environments" and R only.
+
+Some environments instead mount a **team volume at `/home/jovyan/shared`**, which
+Meta's public pages do not describe. What one account showed:
+
+| | Observed |
+|---|---|
+| Storage | AWS FSx, mounted over **NFS 4.1**, separate from the 32 GB home disk (`/dev/nvme1n1`, ext4) |
+| Size | **5.0 GB**, 88% used: far smaller than home. `df -h ~/shared` before writing anything large |
+| Identity | every session runs as `jovyan` (uid 1000, gid 100 `users`); mode bits therefore do not separate collaborators, but make new team files `0777` anyway, since this was seen from one account only |
+| Monthly wipe | files dated **2025-12-26** were still present on 2026-12-15, so the wipe had not touched it on this account (possibly the EU systemic-risk exemption: see § "The monthly wipe") |
+| Neighbour | `/home/jovyan/migration`, a read-only FSx volume |
+
+Use it for what collaborators must open (audit samples, tools, finished datasets),
+and keep bulky intermediates such as raw job files on the home disk.
+
+### Interactive HTML runs only as notebook output — [verified 2026-12-15]
+
+The secure browser cannot load Jupyter's **`/files/` route**: opening
+`…/user/<id>/files/<path>.html` in a tab times out ("This site can't be
+reached"), and JupyterLab's **HTML viewer** shows a broken frame even after
+*Trust HTML*, because it loads the file the same way. So an `.html` file in the
+SRE cannot be opened at all.
+
+**HTML displayed as a cell's output does run**, inside the JupyterLab page itself
+(`IRdisplay::display_html()` in R, `IPython.display.HTML` in Python). From there
+a script can:
+
+- use `localStorage`;
+- read the base URL from `#jupyter-config-data` and the `_xsrf` cookie;
+- **write a file with the contents API**: `PUT {baseUrl}api/contents/<path>` with
+  header `X-XSRFToken` and body `{"type":"file","format":"text","content":…}`
+  returned **201**. A `GET` of a directory listing returned **403**, so embed
+  any data the page needs when the cell renders instead of fetching it.
+
+That is enough for a self-saving tool, such as a coding interface that writes
+each decision to a CSV next to the data. Stop `keydown` events from bubbling out
+of such a widget, or JupyterLab's command-mode shortcuts act on the notebook.
 
 ## Retrieve Completed Job Data
 

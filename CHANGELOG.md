@@ -4,7 +4,9 @@ All notable changes to the `mcl-api` skill (named `mcl-api-r` through v1.19.0). 
 the version history — `SKILL.md` and `README.md` link here rather than
 maintaining their own copies.
 
-## v2.5.2 (2026-12-14) — Meta moved its docs; Pages gain transparency fields
+## v2.6.1 (2026-12-28) — Meta moved its docs; Pages gain transparency fields
+
+Prepared as v2.5.2 on 2026-12-14; renumbered at merge because v2.6.0 shipped first.
 
 From a review of a comparison-group sampling plan (`mcl-political-reach-study`),
 reading Meta's documentation in a browser on 2026-12-14. **Read, not
@@ -15,12 +17,9 @@ observed**: no live API response behind any item, so every new fact is stamped
   `…/docs/content-library-and-api/…` and `…/docs/researcher-platform/…` answer
   301 to `…/documentation/meta-content-library/…` and
   `…/documentation/secure-research-environment/…`, and the new pages render
-  client-side. `check_meta_docs.py --check` now exits 2 on both sources ("only 0
-  dated entries found"); it fails loudly, so no drift was missed silently. URLs
-  updated in the script and in `references/staying_current.md`; making the
-  script render JavaScript is left as a TODO in the script. Baseline: Content
-  Library tree newest entry 2026-11-09 (v5.0 deprecated, already covered); the
-  SRE tree was not re-read.
+  client-side. That broke `check_meta_docs.py --check`; the fix shipped in
+  v2.6.0. Here the script, its baseline and `references/staying_current.md`
+  move to the new URLs.
 - **Addition and correction — Pages fields** (`references/field_reference.md`
   § "Facebook Pages"). The data dictionary lists `page_transparency.*`,
   including `has_run_political_ads`, and `location.*`. The table said
@@ -46,6 +45,33 @@ no jobs; `budgets` `total_usage` did not move across the run):
 - **Promotion** — `page_transparency.has_run_political_ads` is served and parses
   as logical; `page_categories` arrives as a list of plain strings. Both
   `[verified 2026-12-14]`.
+
+## v2.6.0 (2026-12-28) — notebook import, and the new export route
+
+From one import of a 13-cell code-only notebook on 2026-12-28, observed from
+request to execution, and from a documentation check on the same day.
+
+- **Addition — notebook import** (`references/utilities.md` § "Getting Code In"):
+  where the request starts, how long it took, where the file lands, and what
+  Meta rewrites in it. **Observed, not read:** cell source came through
+  byte-identical (nine SHA-256 matches); ids are added to the folder and file
+  names; markdown cells gain fields that make the notebook formally invalid,
+  though it still runs. The tile is labelled *Open SRE workspace*, not *Open
+  portal* as documented.
+- **Addition** (`languages/python/utilities.md` § "Carrying script files in a
+  notebook"): imports accept `.ipynb` only, so `.R` and `.py` files travel as
+  cells with a checksum.
+- **Correction — notebook export** (`references/utilities.md` § "Notebook export
+  strips your outputs"): the right-click and email route is now documented for
+  URL Shares and Ad Targeting only. The Content Library route goes through the
+  SRE workspace and Research Tools Manager. **Documented, not tested.**
+- **Docs check 2026-12-28** (closes #53): Content Library newest entry
+  2026-12-21, Secure Research Environment newest entry 2026-12-01. New portals
+  and the CPU server type recorded; v5.0 is now past its deprecation date.
+- **Fix** (`.github/scripts/check_meta_docs.py`): run from outside an
+  English-speaking country, the check got a translated page, and Meta has since
+  moved the headings from `<h2>` tags into embedded JSON. Either way it found no
+  dates. It now asks for `locale=en_US` and reads both formats.
 
 ## v2.5.1 (2026-10-31) — the Content Library UI has a 1,000-per-week multimedia budget
 

@@ -1,27 +1,31 @@
 ---
 name: mcl-api
 description: "Meta Content Library (MCL) API v6.0 from R or Python. Use when querying Facebook, Instagram or WhatsApp content in Meta's SRE or the SOMAR VDE — async jobs, producer lists, SNAPSHOT mode, MCL IDs, quotas, error subcodes — whether the code is R via reticulate (the verified layer) or Python with the metacontentlibraryapi client and pandas (documented, not yet field-tested). Defaults to R when the language is not stated."
-version: 2.5.2
-updated: 2026-12-14
+version: 2.6.1
+updated: 2026-12-28
 ---
 
 # Meta Content Library API v6.0 — R and Python
 
-> **Skill Version:** 2.5.2 | **Updated:** 2026-12-14 | [Changelog](CHANGELOG.md)
+> **Skill Version:** 2.6.1 | **Updated:** 2026-12-28 | [Changelog](CHANGELOG.md)
 
 > Independent project, not affiliated with or endorsed by Meta Platforms, Inc. "Meta", "Meta Content Library", "Facebook", "Instagram" and "WhatsApp"
 > are trademarks of Meta Platforms, Inc., used only to identify the API this skill documents.
 
 ## Environment
 
-- **Platform**: Amazon WorkSpaces Secure Browser with JupyterLab — there are
-  **two portals, United States and Ireland**; pick the one your access was
-  granted for
+- **Platform**: Amazon WorkSpaces Secure Browser with JupyterLab — the
+  portals are in the United States, Ireland and, since 2026-12-01, Singapore and
+  Northern Virginia. Use your existing link: the portal is chosen automatically
+  by latency [documented]
 - **Language**: R via reticulate, or Python. The MCL client is the Python
   package `metacontentlibraryapi`; R reaches it through reticulate. Both kernels
   share one interpreter, `/opt/conda/bin/python` — 3.11.9 on 2026-09-10 (pandas
   2.3.3), **3.13 as of 2026-10-22** [verified, from both kernels]. See
   [Choosing the language](#choosing-the-language)
+- **Import**: notebooks only (`.ipynb`), requested in Research Tools Manager,
+  since 2026-12-21. No data in the file. See `references/utilities.md` § "Getting
+  Code In"
 - **Export**: notebook only, and **its outputs are stripped** — code, markdown and
   **images** survive; cell outputs, stdout, stderr and HTML do not. Numbers do not
   leave as numbers. See `references/utilities.md` § "Getting Results Out"
@@ -540,9 +544,9 @@ version bump is querying a different corpus than the paper described; pin the
 version explicitly with `set_default_version()` if that matters.
 
 **A pinned version has a shelf life.** Meta deprecates the version before last
-about a month after notice — **v5.0 is deprecated on 2026-11-09** (notice
+about a month after notice — **v5.0 was deprecated on 2026-11-09** (notice
 2026-10-09), as v4.0 was on 2025-12-10 and v3.0 on 2025-07-31. A notebook pinned
-to `"5.0"` stops being re-runnable then: re-pin to `"6.0"`, and expect a different
+to `"5.0"` is no longer supported: re-pin to `"6.0"`, and expect a different
 corpus, not just a different URL — v6.0 lowered the follower threshold from 1,000
 to 100 and widened "verified" to include paid Meta Verified subscriptions
 (changelog, 2025-11-10). Keep the citation
@@ -614,23 +618,20 @@ Call it once per run, on the first successful response, beside the positive cont
 
 ### Baseline — what the last check found
 
-> **Documentation checked: 2026-12-14** (the Content Library tree, read in a
-> browser). Two changelogs are watched:
+> **Documentation checked: 2026-12-28.** Two changelogs are watched, and at that
+> date the newest **reconciled** entry on each was:
 >
 > | Tree | Newest reconciled entry |
 > |---|---|
-> | [Content Library and API](https://developers.facebook.com/documentation/meta-content-library/changelog) | **2026-11-09** — v5.0 deprecated, covered in [Citing the Data](#citing-the-data). Before it, **2026-10-12** (new multimedia ML models in the SRE) |
-> | [Secure Research Environment](https://developers.facebook.com/documentation/secure-research-environment/changelog) | **2026-10-12** as of the 2026-10-21 check; **not re-read on 2026-12-14** |
+> | [Content Library and API](https://developers.facebook.com/documentation/meta-content-library/changelog) | **2026-12-21** — notebook import and export (`references/utilities.md` § "Getting Code In"), and autocomplete for API requests in JupyterLab, not tried here. The entry before it, **2026-11-09** (v5.0 deprecated), is covered in [Citing the Data](#citing-the-data) |
+> | [Secure Research Environment](https://developers.facebook.com/documentation/secure-research-environment/changelog) | **2026-12-01** — portals in Singapore and Northern Virginia (§ "Environment"), and CPU servers on EC2 m6i.4xlarge (`references/utilities.md` § "CPU or GPU Server") |
 >
-> **Meta moved its developer docs** (observed 2026-12-14): every
-> `developers.facebook.com/docs/content-library-and-api/…` and
-> `…/docs/researcher-platform/…` URL answers 301 to
-> `developers.facebook.com/documentation/meta-content-library/…` and
-> `…/documentation/secure-research-environment/…`. The new pages render
-> client-side, so a plain HTTP fetch sees no content and
-> `check_meta_docs.py --check` exits 2 ("0 dated entries found"). Read them in a
-> browser until the script renders JavaScript. Paths in the owner map below are
-> relative to the old tree; the page names are unchanged.
+> **Meta moved its developer docs** (observed 2026-12-14): `/docs/content-library-and-api/…`
+> and `/docs/researcher-platform/…` answer 301 to `/documentation/meta-content-library/…`
+> and `/documentation/secure-research-environment/…`. A plain HTTP fetch of the new
+> pages holds the text in embedded JSON, not in HTML tags, and in the language of
+> your location unless the URL ends in `?locale=en_US`. Paths in the owner map
+> below are relative to the old tree; the page names are unchanged.
 >
 > Everything below v6.0 in Meta's version list was already reconciled as of
 > 2026-08-25.
@@ -686,6 +687,7 @@ Change the fact once, then check both mirrors.
 | `appendix/get-api-code` (emits R or Python) | SKILL.md § "API Search IDs" |
 | `content-library-api/overview` | `field_reference.md` § "Data Scope" — geography, audience limits, the download prohibition |
 | `content-library-api/quick-start` (R and Python tabs), `get-access` | SKILL.md § "Environment" and § "Setup"; code `languages/r/setup.md`, `languages/python/setup.md` |
+| `import-export/*` | `references/utilities.md` § "Getting Code In" and § "Notebook export" |
 | `citations` | SKILL.md § "Citing the Data" |
 | `support` | `docs/SUPPORT_TICKET_ML_MODELS.md` |
 | `researcher-platform/features/install-r` | `languages/r/utilities.md` |

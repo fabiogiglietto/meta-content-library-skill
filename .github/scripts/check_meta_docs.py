@@ -42,9 +42,7 @@ SOURCES = [
         "key": "content-library",
         "label": "Content Library and API",
         "url": "https://developers.facebook.com/documentation/meta-content-library/changelog",
-        # Old /docs/content-library-and-api/ URL answers 301 here (2026-12-14). The
-        # page now renders client-side: a plain urllib fetch sees 0 <h2> entries.
-        # TODO: fetch through a JavaScript-rendering browser.
+        # Old /docs/content-library-and-api/ URL answers 301 here (2026-12-14).
         # 19 entry headings observed 2026-10-21.
         "min_entries": 10,
         "owner": (
@@ -56,8 +54,7 @@ SOURCES = [
         "key": "researcher-platform",
         "label": "Secure Research Environment / Researcher Platform",
         "url": "https://developers.facebook.com/documentation/secure-research-environment/changelog",
-        # Old /docs/researcher-platform/ URL answers 301 here (2026-12-14); same
-        # client-side rendering problem as above.
+        # Old /docs/researcher-platform/ URL answers 301 here (2026-12-14).
         # 5 entry headings observed 2026-10-21, newest 2026-10-12. The floor is
         # 4 rather than half: with so few entries a half-parse would still clear
         # a proportional threshold, and changelog entries do not normally vanish.
@@ -108,9 +105,15 @@ DATE_RE = re.compile(
 # on November 9, 2026"), extensions, "as of" notes -- and counting those made the
 # 2026-10-09 deprecation notice read as two entries, one of them in the future.
 H2_RE = re.compile(r"<h2\b[^>]*>(.*?)</h2>", re.S | re.I)
+# Since December 2026 the pages arrive without <h2> tags: the same headings are
+# in embedded JSON, as {"type":"DeveloperDMCDocsH2",...,"children":["<date>"]}
+# with escaped quotes.
+JSON_H2_RE = re.compile(r'DocsH2\\*",.{0,300}?\\*"children\\*":\[(.*?)\]', re.S)
 
 
 def fetch(url, timeout=60):
+    # Meta picks the language by location; the date parser reads English only.
+    url += ("&" if "?" in url else "?") + "locale=en_US"
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         if resp.status != 200:
@@ -119,9 +122,9 @@ def fetch(url, timeout=60):
 
 
 def extract_dates(html):
-    """The date of every <h2> entry heading, as ISO strings, newest first."""
+    """The date of every entry heading (level 2), as ISO strings, newest first."""
     seen = set()
-    for heading in H2_RE.findall(html):
+    for heading in H2_RE.findall(html) + JSON_H2_RE.findall(html):
         text = re.sub(r"<[^>]+>", "", heading).replace("&nbsp;", " ")
         for month, day, year in DATE_RE.findall(text):
             seen.add(f"{year}-{MONTHS[month]:02d}-{int(day):02d}")
