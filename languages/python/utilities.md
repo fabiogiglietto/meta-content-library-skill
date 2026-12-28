@@ -378,3 +378,44 @@ import os, subprocess
 p = "/home/jovyan/.fort/user_packages/conda/bin/tesseract"
 print(os.path.exists(p)); subprocess.run([p, "--version"])
 ```
+
+## Carrying script files in a notebook — [verified 2026-12-28]
+
+Notebook import takes `.ipynb` files only (`references/utilities.md` § "Notebook
+import"). To bring in `.R` and `.py` files, build a notebook with one cell per
+script on your own machine. **Read the scripts first: no ids, names, posts or
+other data may be in them.**
+
+```python
+import hashlib, json
+from pathlib import Path
+
+def scripts_to_notebook(paths, out):
+    """One readable cell per script. Running the notebook writes them to ./scripts."""
+    text = {Path(p).name: Path(p).read_text(encoding="utf-8").strip("\n") + "\n" for p in paths}
+    want = {f: hashlib.sha256(t.encode()).hexdigest() for f, t in text.items()}
+    setup = f"""import hashlib
+from pathlib import Path
+from IPython.core.magic import register_cell_magic
+WANT = {json.dumps(want, indent=2)}
+DEST = Path("scripts"); DEST.mkdir(exist_ok=True)
+@register_cell_magic
+def script_file(line, cell):
+    f, data = line.strip(), (cell.strip("\\n") + "\\n").encode("utf-8")
+    assert hashlib.sha256(data).hexdigest() == WANT[f], f + " changed on the way"
+    assert not (DEST / f).exists(), f + " already exists: move it first"
+    (DEST / f).write_bytes(data); print("written", DEST / f)"""
+    cells = [setup] + [f"%%script_file {f}\n{t}".rstrip("\n") for f, t in text.items()]
+    nb = {"nbformat": 4, "nbformat_minor": 5,
+          "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3 (ipykernel)", "language": "python"}},
+          "cells": [{"cell_type": "code", "id": f"c{i}", "metadata": {}, "execution_count": None, "outputs": [],
+                     "source": c.splitlines(True)} for i, c in enumerate(cells)]}
+    Path(out).write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
+```
+
+In the SRE, open it with the **Python 3** kernel and run all cells, or run
+`jupyter nbconvert --to notebook --execute` on it.
+
+*Scope of the check:* nine scripts went through an import with a longer version
+of this code (staging folder, backup of older files). The short version above
+was tested outside the SRE only.

@@ -1,6 +1,6 @@
 # MCL API Skill
 
-> **Version:** 2.5.1 — see [CHANGELOG.md](CHANGELOG.md)
+> **Version:** 2.6.0 — see [CHANGELOG.md](CHANGELOG.md)
 
 An [Agent Skill](https://agentskills.io) that teaches Claude and Codex how to
 query the **Meta Content Library (MCL) API v6.0 from R or Python**. Install it once, then
@@ -272,8 +272,9 @@ cat("Retrieved", nrow(posts), "posts\n")
 ```
 
 **3. Paste and run in the SRE.** Open JupyterLab in the Meta Research Platform
-(the US or Ireland portal your access was granted for), start a notebook on the
-**R** kernel, paste the code into a cell and run it. Poll output appears as it
+(use the link your access came with), start a notebook on the
+**R** kernel, paste the code into a cell and run it (or import a notebook that
+holds it: `references/utilities.md` § "Getting Code In"). Poll output appears as it
 happens thanks to `flush.console()`; the job id looks like `2026-09-03-abc-xyz`.
 
 Two SRE rules the skill keeps reminding you of: download job results **the
